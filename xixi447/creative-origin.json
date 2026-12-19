@@ -1,0 +1,17 @@
+{
+  "contract": "5c220fdc90ebc48363d6b2fa5ed4ee62993f746d390a440f5599ef6be1579022",
+  "package": "io.xixi.go447",
+  "inputs": {
+    "phone.patch": "47a4dd57cd81f3a85b478e4d2683214bfb638c7e0a3b063fe7fe710662265a83",
+    "src/core/Creation.java": "f6b3046d13775acbb0caf28dd119426072b248c3e115fc891bcedfc9a91e6252",
+    "src/android/CreativeReview.java": "760d4a026073fde99be5dc73ff783f7d0f4e99283990f3bf641952d2ab2cae05",
+    "consent.patch": "7ab46ba70bdb0cd08461b44d0bdac611f8c0dbe6c13bf906aeef7d594b20918b"
+  },
+  "after_lf": {
+    "core/Engine.java": "5241970eff0c65cc06ad469cead8ca4ecbe4ca6eed18dc9ee6219538d11374f9",
+    "core/DmStore.java": "7d05872762b790da0d2c80dfa227e0ec9d6135870786c2f9fc29fc945923aa8c",
+    "android/MainActivity.java": "39166e75ef07acf4253df11f881bc93d1e3e2f83af52db5bb118f771c62ff497",
+    "android/CreativeReview.java": "c3bb6c85e65bc8899b69f6ae24fe4f199f04b333d4e888bbbabab3825b093759",
+    "core/Creation.java": "f6b3046d13775acbb0caf28dd119426072b248c3e115fc891bcedfc9a91e6252"
+  }
+}

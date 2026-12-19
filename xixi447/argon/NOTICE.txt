@@ -1,0 +1,1 @@
+io.xixi.go447 optional daily text. Local modification of dsh-Go v2.1.1 and private 0.13.1. GNU AGPL v3. No additional npm packages. See corresponding source, upstream LICENSE, ASSETS and notices. Not an official provider application.

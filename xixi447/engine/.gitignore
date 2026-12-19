@@ -1,0 +1,16 @@
+/generated/
+/upstream/
+/evidence/
+/local-input/
+/clean-room/
+/pending/
+/SOURCE-WHITELIST.json
+/SHA256SUMS.txt
+/RESULT.md
+/__pycache__/
+**/__pycache__/
+*.py[cod]
+*.log
+*.apk
+*.jks
+*.keystore

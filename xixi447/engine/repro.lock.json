@@ -1,0 +1,36 @@
+{
+  "revision": 448,
+  "platform": "win32-x64",
+  "source": "FromNextWorld/dsh-Go",
+  "prefix": "xixi447/engine/",
+  "commit": "5815d911024b79c2ae8234094698cca5196dbc97",
+  "inputs": {
+    "upstream.lock.json": "e52e14d85c6fc71c85339083896dc9fd6d9f71b265db3651834886f305479cc8",
+    "original.lock.json": "309cfa63c4a64b4730a83a3773b6cb678f6f71dd38cdf8e0a0d570ebcd6c01e6"
+  },
+  "tools": {
+    "node": {
+      "version": "24.22.3",
+      "url": "https://nodejs.org/dist/v24.22.3/win-x64/node.exe",
+      "sha256": "86fc4785327db5f5c7558dc6156c543b433c313e813a222e088086222ab4afa6"
+    },
+    "esbuild": {
+      "version": "0.28.2",
+      "url": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz",
+      "member": "package/esbuild.exe",
+      "sha256": "c7bee37877d0aa6a046e52783fa0a2cf1a9ce5579d68bb3083bda99d4bff18ef"
+    },
+    "python": {
+      "version": "3.13.14",
+      "url": "https://www.python.org/downloads/release/python-31314/",
+      "sha256": "ef8f51028ac5329641985112f8efb1c2d4c47c86b8011ddf7e6fae21e2b4e5a1",
+      "mode": "-IBSX utf8, standard library only"
+    }
+  },
+  "products": {
+    "out/host.cjs": "259ab2315f8d69d8a0b8226746bdc843f1d430e33b852cef52de2958d08913e1",
+    "out/NOTICE.txt": "173717644193a162cd7f3834a6338616d4db8810a21e217d6d0450e1e3adccae",
+    "generated/deepseek.mjs": "9cd5a08ed9ab56d96de06c76b6737415d6fe9e13b234a01b0ed80c66f5bc6b1d",
+    "patches/private-engine.diff": "1335408728e2d01d0fc09c08d8e58eca659e15a11d7d4fe601d84434d69883bc"
+  }
+}

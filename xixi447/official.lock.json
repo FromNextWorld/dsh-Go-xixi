@@ -1,0 +1,12 @@
+{
+  "runtime/out-tawcroot/jniLibs/arm64-v8a/libtawcroot.so": "1e4386d32bbb0d25a8c66c21ccf092ebe279ded999e7b3f81ab26f7602656767",
+  "runtime/out/arm64-v8a/assets/runtime/licenses/libandroid-shmem-copyright.txt": "0dd43abe17196b0224cb0b159819af798cd508a82a21e5870126fff4e899a7eb",
+  "runtime/out/arm64-v8a/assets/runtime/licenses/libtalloc-notice.txt": "ffde7dbdefef9fb7d779f55497b86d2e4012cb2428aadaa06cf8547561d3b8d4",
+  "runtime/out/arm64-v8a/assets/runtime/licenses/proot-COPYING.txt": "0ffa6454acbe7e410ac6f0007df83b9b3161fe55484c1f4b87487c0f2d228a6d",
+  "runtime/out/arm64-v8a/assets/runtime/manifest.json": "043affe658bca2fd834d8f5bab803ed88deaf9a16ca0843c92553b62d0e994cc",
+  "runtime/out/arm64-v8a/assets/runtime/rootfs-arm64-v8a.tar.xz": "dc5cb9201716377e94a41ef0e3bee19ad88cd9ea18603bff0601b2f255c4779d",
+  "runtime/out/arm64-v8a/jniLibs/arm64-v8a/libandroid-shmem.so": "84475798e07c8174dbbfaec70a827fdb02f19ffa69a589380c13e7507fd0e731",
+  "runtime/out/arm64-v8a/jniLibs/arm64-v8a/libproot-loader.so": "1da54355333cca3fb6ee10e3b82a24df24fb230c99241ce83809bf9e240609b5",
+  "runtime/out/arm64-v8a/jniLibs/arm64-v8a/libproot.so": "052423fcc8a4c8c67f7b438ef9970f4c2360a37d9cb7c06f863aaeaa2473c2bd",
+  "runtime/out/arm64-v8a/jniLibs/arm64-v8a/libtalloc.so": "160d39bc0d7ed946f22310d1d6f20addda21b02b0972dffe929fe49951543941"
+}

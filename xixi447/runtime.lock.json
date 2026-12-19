@@ -1,0 +1,74 @@
+{
+  "apkSHA256": "e5084f4b83c5176915d071acce7e5d1e950b1636109e40a89dcf5a0b33b78378",
+  "commit": "5815d911024b79c2ae8234094698cca5196dbc97",
+  "files": {
+    "GPL-3": {
+      "path": "usr/share/common-licenses/GPL-3",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "LGPL-2.1": {
+      "path": "usr/share/common-licenses/LGPL-2.1",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    },
+    "account.LICENSE": {
+      "path": "opt/dsh/node_modules/@deepseek-ai/dsh-deepseek-account/LICENSE",
+      "sha256": "ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be"
+    },
+    "gcc.copyright": {
+      "path": "usr/share/doc/gcc-14-base/copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "lib447c.so": {
+      "path": "usr/lib/aarch64-linux-gnu/libc.so.6",
+      "sha256": "6e3cc56b98887cb3cc2a9fe78b6dd4610184aa27bd05d592cb287db93e82d494"
+    },
+    "lib447cpp.so": {
+      "path": "usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+      "sha256": "6e3112d35cfc86db7ee85b27e1746f67408e2837ff8628b46386c3eabd5682a4"
+    },
+    "lib447dl.so": {
+      "path": "usr/lib/aarch64-linux-gnu/libdl.so.2",
+      "sha256": "f196e378b444da9e982e8930e1595e9ad6a723d890e0647bc60d8fcf581a93c8"
+    },
+    "lib447gcc.so": {
+      "path": "usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+      "sha256": "f2d3ad2bf0b61f6bc944cc37d7b6ab7f88d2582b41ff989ca164803f56cc5f20"
+    },
+    "lib447ld.so": {
+      "path": "usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+      "sha256": "49005ef8e9db9a45691ff875e6ca18dd8723c7ec5c1a863a276a1186dbf22774"
+    },
+    "lib447m.so": {
+      "path": "usr/lib/aarch64-linux-gnu/libm.so.6",
+      "sha256": "24be585ff27080ba6301d8b3e1c92a54a3832829a9efde744cad4b876a73681a"
+    },
+    "lib447node.so": {
+      "path": "opt/node/bin/node",
+      "sha256": "e906e4f28ad727af810bb9232b8f3ab61d94aab98257dc47748af5eeecb1e1e7"
+    },
+    "lib447pthread.so": {
+      "path": "usr/lib/aarch64-linux-gnu/libpthread.so.0",
+      "sha256": "1ce5833f596169e194b95a6f288c98d80b7b907a1ded2389746cd00235b3a456"
+    },
+    "libc.copyright": {
+      "path": "usr/share/doc/libc6/copyright",
+      "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+    },
+    "node.LICENSE": {
+      "path": "opt/node/LICENSE",
+      "sha256": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+    }
+  },
+  "license": "AGPL-3.0",
+  "rootfsSHA256": "dc5cb9201716377e94a41ef0e3bee19ad88cd9ea18603bff0601b2f255c4779d",
+  "runtime": "r17-dsh0.3.0-rc.2-node24.22.3-ubuntu24.04.5-77e0355db461",
+  "source": "https://github.com/ccch1mneyyy/dsh-Go",
+  "tag": "v2.1.1",
+  "tree": "1cd858d0c2a17a0c911d8465d5e0ae72f971ab57",
+  "upstream": {
+    "ASSETS.md": "d6e1832cd4325375dbca298924f1723abb86413f9bbf1015e5fdefc8e4e02157",
+    "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+    "THIRD_PARTY_NOTICES.md": "f1b3de800437d67bb394542adb6562e0b7230ed6cc7d92f4e57a1368d08f9565",
+    "dns.mjs": "69138b08c7cb1b69cf5809e467b106ff27578c9edb485079009cecb0c5cc9a3f"
+  }
+}

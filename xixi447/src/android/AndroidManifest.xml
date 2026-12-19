@@ -1,0 +1,26 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.xixi.go447" android:versionCode="44701" android:versionName="2.1.1-xixi.1">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <application android:extractNativeLibs="true" android:allowBackup="false" android:fullBackupContent="false"
+        android:debuggable="false" android:label="希希随行" android:icon="@drawable/mark"
+        android:theme="@style/Chat" android:usesCleartextTraffic="false">
+        <activity android:name=".local.AccountActivity" android:exported="false" android:excludeFromRecents="true"/>
+        <activity android:name="io.xixi.go447.local.ScreenActivity" android:exported="false" android:excludeFromRecents="true" android:configChanges="orientation|screenSize|keyboardHidden"/>
+        <activity android:name="io.xixi.go447.local.DailyActivity" android:exported="false" android:launchMode="singleTop"/>
+        <activity android:name="io.xixi.go447.local.MemoryActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden"/>
+        <service android:name=".TextService" android:exported="false" android:foregroundServiceType="remoteMessaging"/>
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

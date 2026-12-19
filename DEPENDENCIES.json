@@ -1,0 +1,81 @@
+{
+  "android": {
+    "AGP": "9.1.0",
+    "KGP": "2.4.0",
+    "NDK": "28.2.13676358",
+    "buildTools": "36.0.0",
+    "compile": 36,
+    "min": 26,
+    "pluginPlatforms": [
+      34,
+      35,
+      36
+    ],
+    "target": 28
+  },
+  "archives": {
+    "build-tools_r36_windows.zip": {
+      "sha256": "aa1095cb14d83e483818a748a2c06faaeb8e601561b06a356a119a1b2ca280d3",
+      "url": "https://dl.google.com/android/repository/build-tools_r36_windows.zip"
+    },
+    "cmake-3.22.1-windows.zip": {
+      "sha256": "c9a9d568452a20cf27d703cb21ef9529dd67bda6be048c4d4b884acb3ac3a2b8",
+      "url": "https://dl.google.com/android/repository/cmake-3.22.1-windows.zip"
+    },
+    "flutter.zip": {
+      "sha256": "c2c875da25a1a1448d18ee4e8f398b2f6fce888b4775d8f9130538e16d826cb4",
+      "url": "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.47.7-stable.zip"
+    },
+    "gradle.zip": {
+      "sha256": "b266d5ff6b90eada6dc3b20cb090e3731302e553a27c5d3e4df1f0d76beaff06",
+      "url": "https://downloads.gradle.org/distributions/gradle-9.3.1-bin.zip"
+    },
+    "ndk.zip": {
+      "sha256": "6bec98ac2354d8a919760889a1a41d020132e5e8cfa1b1fe51610a72c36a466b",
+      "url": "https://dl.google.com/android/repository/android-ndk-r28c-windows.zip"
+    },
+    "platform-35_r02.zip": {
+      "sha256": "0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0",
+      "url": "https://dl.google.com/android/repository/platform-35_r02.zip"
+    },
+    "platform-36_r02.zip": {
+      "sha256": "37607369a28c5b640b3a7998868d45898ebcb777565a0e85f9acf36f29631d2e",
+      "url": "https://dl.google.com/android/repository/platform-36_r02.zip"
+    },
+    "platform-tools_r37.0.3-win.zip": {
+      "sha256": "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d",
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip"
+    }
+  },
+  "argonPatch": "585e08c4b6953c9d0d0899b01d56e54b0df63b8fa49c5249ccc6275752f128d0",
+  "commit": "5815d911024b79c2ae8234094698cca5196dbc97",
+  "dartLock": "f764a3f9627652b42ff96391201ed1d00d10d8d7b7674b25980d77efa3a1b6d1",
+  "engineWhitelist": "3e4d83485b2f4d8c367a15308c350be1841fd24507d5f44f3a6fc00455c4eef6",
+  "flutter": {
+    "dartSdkVersion": "3.13.5",
+    "engineRevision": "deb287481e3ce9468f3434937ced4240a70539ca",
+    "frameworkRevision": "abaf9c523780a608bd46686fd5e53740a07077f8",
+    "frameworkVersion": "3.47.7"
+  },
+  "gradleArtifacts": "9d500132566810f470e34ba3086f84092727eeaa4a75e4e0ed059a914380f497",
+  "java": "Zulu 17.62.17 CA JDK 17.0.17",
+  "python": "3.13.14",
+  "pythonPackages": {
+    "Pillow": "12.3.0",
+    "cryptography": "50.0.2",
+    "pywin32": "312"
+  },
+  "repo": "ccch1mneyyy/dsh-Go",
+  "system": "Windows x64",
+  "tag": "v2.1.1",
+  "tools": {
+    "aapt.exe": "2a9bd1798d3841c7592d995c87fd1fb92397cdb700f076c51b9e9e722f9eb82c",
+    "android.jar": "6cea1df3efb77103ac3e2beb9bf4718964b0e0869ab16d39d29d5cbae1c147ad",
+    "apksigner.jar": "eefdd6aed9db9fb849e4c98a50d8741e19d1b674ba6547220bcb9c3ed152123a",
+    "core-lambda-stubs.jar": "f0404cf634498aec268ad9a3967b5ae8f0005280de0504e264a2a65b8f19745e",
+    "d8.jar": "d43c8a94c9b1f1da1a7cc49c32b81e8cee1708b37ee8b530a81a0688222b42c0",
+    "java.exe": "1f0e267e86a4a06bbc985eae2fd9ee886a8f3eb0a8d892f9f26f95cf74df4a9b",
+    "javac.exe": "dd0e4404370b2083f74179f17915c63ea5e38935bd1b005f18066e07472f75ea",
+    "zipalign.exe": "0876c4652cd53d794a89e091be400ecb03d47c5209a82253c17834fbbd17f8a0"
+  }
+}
