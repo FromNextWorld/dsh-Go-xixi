@@ -18,6 +18,31 @@
 
 Flutter 3.47.7、Dart 3.13.5、Gradle 9.3.1、AGP 9.1.0、Kotlin 2.4.0。pubspec.lock 固定 Dart 依赖。gradle-artifacts.json 记录本次专属 Gradle 缓存中的公开组件散列，其范围包括构建插件和工具。离线需要预热完成的缓存及 Flutter Android arm64 AOT 引擎。全新环境由使用者按各 SDK 许可安装，先预缓存 Flutter Android 组件。仅在缺少公开依赖的准备阶段可加 --online-deps，完成后换新副本离线重跑。
 
+## 离线准备 sqlite3 原生库
+
+`app/pubspec.lock` 锁定 sqlite3 3.9.1。Flutter 的 `pub get --offline` 和 Gradle 的 `--offline` 只约束各自的依赖解析。sqlite3 的 Dart 构建钩子另有共享输出目录，缺少目标库时仍可能尝试联网。不要把锁文件里的包摘要当作原生库摘要。
+
+1. 使用与本次构建一致的 Flutter、Dart、锁文件和 Android arm64 目标。在隔离的 `XX447_SDK` 下准备 pub 缓存。按 `assemble.py` 使用的 `PUB_CACHE`、用户目录和项目位置核对实际解析到的 sqlite3 包版本。
+2. 在这份包的钩子源码及其原生依赖表中确认 Android arm64 对应的文件名和 SHA-256。只从已验证的同版本、同目标构建缓存取该文件。用当前构建的钩子输入确定共享输出目录，再按钩子的缓存布局确定完整目标文件名。工作副本或工具版本改变后重新定位。不要沿用另一副本的绝对路径。
+3. 在调用总装前预置单个文件。下例的 `$ExpectedHash` 来自上述原生依赖表，`$CachedLibrary` 和 `$HookTarget` 分别是现有缓存文件和本次共享目录内的目标文件。目标目录仅供本次构建使用。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+if ($ExpectedHash -notmatch '^[0-9a-fA-F]{64}$') { throw 'Missing native digest' }
+if ((Get-FileHash -LiteralPath $CachedLibrary -Algorithm SHA256).Hash -ne $ExpectedHash) {
+    throw 'Cached library mismatch'
+}
+if (-not (Test-Path -LiteralPath $HookTarget)) {
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($HookTarget))
+    [IO.File]::Copy($CachedLibrary, $HookTarget, $false)
+}
+if ((Get-FileHash -LiteralPath $HookTarget -Algorithm SHA256).Hash -ne $ExpectedHash) {
+    throw 'Hook cache mismatch'
+}
+```
+
+依赖表、来源文件和目标文件必须三方一致。缺件、摘要不同或无法定位时停止，不覆盖已有文件。保持外网断开，用下文默认命令重建并确认钩子命中缓存。仅通过摘要校验不能证明离线总装成功。
+
 ## 运行时
 
 xixi447/official.lock.json 仅列十个运行时、许可和清单输入。xixi447/runtime.lock.json 锁定公开 arm64 发行件、rootfs、Node、依赖库及声明。默认构建只读这些选定文件。无可用缓存时可将已在本地核验的 v2.1.1 官方 arm64 发行件交给以下可选准备命令。它只读取白名单数据，拒绝覆盖不同字节的依赖。不将发行件、原 DEX、原 Flutter AOT 库、界面或品牌资源放入净源码树。
@@ -51,6 +76,38 @@ node xixi447/test/baseline/selftest.mjs
 ```
 
 JDK 17 的文件写入拦截只用于看屏测试。Node 限权并预加载模拟目录与消息层，运行从签后文件读取的宿主。JVM 运行同源 JAR，未模拟 Android Keystore 的硬件保证。测试不用账号、真实端点、设备或真实图像。测试端只可报告演练、结构通过或拒绝，永不执行点击。旧客户端自测与调整演练来源的对照分开。完整的桌面桥和其验收程序在别处单独管理。
+
+## 离线回归与产物比较
+
+在仓库根目录运行。第一条需要临时将 JDK 17 的 bin 加到当前进程的 PATH。第二条只用 Python 3.13 标准库。
+
+```powershell
+node xixi447/test/preferences/trace.cjs
+python -IBX utf8 xixi447/test/offline_checks.py
+```
+
+前者在临时目录编译实际的检索、收件箱和上下文代码，模拟连接、存储与回复，检查两种文字通道的请求及摘要。后者使用合成反汇编文本、最小结构夹具和模拟的外部工具调用，另核对版本字段。两组都不需要应用包、设备或在线服务。
+
+### DEX
+
+比较前先核对两份构建的 DEX 条目清单。将同名条目分别取出，逐对把文件路径传给下面的命令。使用本地可信的 Android build-tools，`$ToolHash` 来自独立核验过的工具清单。程序不下载工具。
+
+```powershell
+python -IBX utf8 xixi447/tools/dex_check.py $OldDex $NewDex --dexdump $Dexdump --tool-sha256 $ToolHash
+```
+
+默认要求类集合和符号内容都一致。已审阅的差异可通过重复传入 `--expect-change 'Lsample/Cloud;'` 指定完整类集合，多出或缺少变更均返回失败。工具保留类成员、文本、指令和方法内偏移，忽略物理地址、原始编码、已解析的池下标和源文件序号。仅支持普通小端 DEX 035、037、038、039、040。也可对两份同版本 `dexdump -d` 的原始输出使用 `--dump-count N` 代替工具参数，N 为独立确认的每份类数。此模式只检查文本。声明某类可变仍需人工审查类内差异。
+
+### ARM64 ELF
+
+用两份构建中取出的同名共享库作为输入。默认要求逐字节一致。对 JNI 可明确允许 GNU build ID 描述符变化。AOT 模式允许跨版本差异，输出两版代码和只读数据段摘要，并要求新库的代码段与同次未剥离产物一致。建议同时传入同次剥离产物及版本，分别核对整文件和新旧版本字面量。
+
+```powershell
+python -IBX utf8 xixi447/tools/elf_check.py $OldJni $NewJni --ignore-build-id
+python -IBX utf8 xixi447/tools/elf_check.py $OldApp $NewApp --aot-source $Unstripped --stripped $Stripped --version '2.1.1-xixi.2+44702' --previous-version '2.1.1-xixi.1+44701'
+```
+
+比较命令成功返回 0。非零时停止并排查输入、工具版本或内容差异。单个文件的静态比较不覆盖整包清单、运行行为或真机验收。
 
 ## 启用和迁移
 

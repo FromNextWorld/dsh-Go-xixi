@@ -18,7 +18,7 @@ def main():
     home=tc/'home'
     gradle=tc/'gradle-9.3.1/bin/gradle.bat'
     opts=['--no-daemon','--console=plain','-Ptarget-platform=android-arm64','-Ptarget=lib/main.dart',
-        '-Pbase-application-name=android.app.Application','-Pdart-defines='+base64.b64encode(b'DSH_APP_VERSION=2.1.1-xixi.1+44701').decode(),
+        '-Pbase-application-name=android.app.Application','-Pdart-defines='+base64.b64encode(b'DSH_APP_VERSION=2.1.1-xixi.2+44702').decode(),
         '-Ptree-shake-icons=false','-Ptrack-widget-creation=false','-Pdart-obfuscation=false','-Psplit-per-abi=false']
     if '--online-deps' not in sys.argv[1:]:opts+=['--offline']
     os.environ.update(ANDROID_HOME=str(sdk),ANDROID_SDK_ROOT=str(sdk),ANDROID_USER_HOME=str(tc/'android-home'),
@@ -36,7 +36,7 @@ def main():
     run(*py,X/'tools/build.py')
     run(*py,X/'tools/stage.py',root)
     run(*py,root/'tooling/check_runtime_bundle.py','arm64')
-    prop='sdk.dir='+sdk.as_posix()+'\nflutter.sdk='+f.as_posix()+'\nflutter.buildMode=release\nflutter.versionName=2.1.1-xixi.1\nflutter.versionCode=44701\n'
+    prop='sdk.dir='+sdk.as_posix()+'\nflutter.sdk='+f.as_posix()+'\nflutter.buildMode=release\nflutter.versionName=2.1.1-xixi.2\nflutter.versionCode=44702\n'
     utf8(android/'local.properties',prop)
     lock=digest(app/'pubspec.lock')
     pub=['--enforce-lockfile']

@@ -79,7 +79,7 @@ def build():
     run(T/'zipalign.exe','-f','-p','4',raw,dest)
     run(T/'zipalign.exe','-c','-p','4',dest)
     badge=run(T/'aapt.exe','dump','badging',dest)
-    assert "name='io.xixi.go447' versionCode='44701'" in badge and re.findall("native-code: (.*)",badge)==["'arm64-v8a'"]
+    assert "name='io.xixi.go447' versionCode='44702'" in badge and re.findall("native-code: (.*)",badge)==["'arm64-v8a'"]
     assert 'application-debuggable' not in badge
     manifest=run(T/'aapt.exe','dump','xmltree',dest,'AndroidManifest.xml')
     assert 'io.xixi.go447' in manifest and 'direct362' not in manifest and 'io.github.ccch1mneyyy' not in manifest
@@ -90,7 +90,7 @@ def build():
         assert all(sha(apk.read('assets/private/'+n))==h(p) for n,p in assets.items())
         assert all(sha(apk.read('lib/arm64-v8a/'+n))==facts['files'][n]['sha256'] for n in libs)
         inventory=sorted(apk.namelist())
-    report=dict(package='io.xixi.go447',versionCode=44701,abi='arm64-v8a',unsigned_sha256=h(dest),dex=sha(dex),classes=h(jar),upstream=facts['commit'],elf=libs,entries=inventory,private={n:h(p) for n,p in assets.items()},permissions=re.findall("uses-permission: name='([^']+)'",badge),input={p.relative_to(X).as_posix():h(p) for p in sorted(S.rglob('*')) if p.is_file()},tools={p.name:h(p) for p in [T/'aapt.exe',T/'zipalign.exe',J/'javac.exe',J/'java.exe',A,T/'lib/d8.jar',T/'lib/apksigner.jar',T/'core-lambda-stubs.jar']},device=False,model=False,realAccount=False)
+    report=dict(package='io.xixi.go447',versionCode=44702,abi='arm64-v8a',unsigned_sha256=h(dest),dex=sha(dex),classes=h(jar),upstream=facts['commit'],elf=libs,entries=inventory,private={n:h(p) for n,p in assets.items()},permissions=re.findall("uses-permission: name='([^']+)'",badge),input={p.relative_to(X).as_posix():h(p) for p in sorted(S.rglob('*')) if p.is_file()},tools={p.name:h(p) for p in [T/'aapt.exe',T/'zipalign.exe',J/'javac.exe',J/'java.exe',A,T/'lib/d8.jar',T/'lib/apksigner.jar',T/'core-lambda-stubs.jar']},device=False,model=False,realAccount=False)
     for n,v in [('build.json',json.dumps(report,indent=2,sort_keys=True)+'\n'),('badging.txt',badge),('manifest.txt',manifest)]: (out/n).write_bytes(v.encode())
     print('Built',name,report['unsigned_sha256'],len(sources),'Java sources',len(libs),'ELFs')
 if __name__=='__main__':build()

@@ -74,7 +74,7 @@ def main():
     text(apk.with_suffix('.verify.txt'),'Manifest SDK\n'+real+'\nIndependent v1\n'+old+'\nAll three\n'+ver)
     badge=run(bt/'aapt.exe','dump','badging',apk)
     man=run(bt/'aapt.exe','dump','xmltree',apk,'AndroidManifest.xml')
-    assert badge.startswith("package: name='io.xixi.go447' versionCode='44701' versionName='2.1.1-xixi.1'")
+    assert badge.startswith("package: name='io.xixi.go447' versionCode='44702' versionName='2.1.1-xixi.2'")
     assert "sdkVersion:'26'" in badge and "targetSdkVersion:'28'" in badge and "application-debuggable" not in badge
     assert re.findall(r"native-code: ([^\r\n]+)",badge)==["'arm64-v8a'"]
     assert 'io.github.ccch1mneyyy.dsh_app' not in man and 'io.xixi.direct362' not in man
@@ -120,7 +120,7 @@ def main():
     listed=[x for x in sorted(edges) if any(k in x for k in ['Account;->start','ProcessBuilder;->start','AssetManager;->open','PrivatePipe;-><init>','ScreenSession;-><init>','ScreenActivity;->open','AppRuntime;->','MainActivity;->openXixi','ScreenGo;->','host/MainActivity;','Creation;->decide','Argon;->'])]
     for fragment in ['ProcessBuilder;->start','AssetManager;->open','PrivatePipe;-><init>','ScreenSession;-><init>','ScreenActivity;->open','Argon;->','AppRuntime;->launch']:
         assert any(fragment in s for s in listed),fragment
-    result=dict(**sign,targetSdk=28,minSdk=26,version='2.1.1-xixi.1+44701',staticOnly=True,providers=providers,abiFiles=sonames,selectedEntries=hashes,jar=sh(jar),jarClasses=len(expected),missingClasses=len(missing),dexClasses=len(classes),selectedDexReferences=listed,dartChannelLiteral=True,assetsChecked=len(entries))
+    result=dict(**sign,targetSdk=28,minSdk=26,version='2.1.1-xixi.2+44702',staticOnly=True,providers=providers,abiFiles=sonames,selectedEntries=hashes,jar=sh(jar),jarClasses=len(expected),missingClasses=len(missing),dexClasses=len(classes),selectedDexReferences=listed,dartChannelLiteral=True,assetsChecked=len(entries))
     text(apk.with_suffix('.audit.json'),json.dumps(result,sort_keys=True,indent=2)+'\n')
     print('Final static checks',len(sonames),'arm64 ELFs,',len(classes),'DEX classes,',len(expected),'custom classes,',len(providers),'authorities.')
 if __name__=='__main__':main()
