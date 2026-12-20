@@ -38,6 +38,62 @@ final class MemorySearch {
     private static final Pattern FILLER=Pattern.compile("不能|不是|不行|不会|没有|无法|这个|那个|一直|从来|本来|原来|怎么回事|那现在|能否|这样|那样");
     private static final Pattern PREF_HEAD=Pattern.compile("^(?:(?:老大|主人|我|本人|用户)(?:最近|已经|现在|其实|从现在起|以后|之前|原来|本来|以前|目前|改成|改为|最|更|比较|还是|也|不再|不|很|一直|都|的){0,6})(?:喜欢|爱吃|爱喝|爱好|偏好|讨厌|口味|喜好|最爱|改喝|改吃|不喝|不吃|不爱|想喝|忌口)");
     private static final Pattern REPLACEMENT=Pattern.compile("改喝|改吃|改成|改为|换成|转而喜欢|改喜欢|更喜欢");
+    // Whole first-person assertion, two unambiguous objects. Never infer B from a denial of A.
+    private static final Pattern PAIR=Pattern.compile("^(?:我|本人)(?:现在|目前|已经|最近|其实|以后|从现在起){0,2}不(?:再)?喜欢(?:喝|吃)? *"
+        +"([一-龥A-Za-z0-9]{1,16}?) *了? *[，,；;] *(?:但|但是|而是|转而)?(?:我|本人)?(?:现在|以后|目前)?"
+        +"(?:(?:更|改|改成|改为)?喜欢(?:喝|吃)?|改喝|改吃|(?:改为|改成|换成)(?:喝|吃)?) *([一-龥A-Za-z0-9]{1,16}?) *了? *[。.!！]?$");
+    private static final Pattern BACK=Pattern.compile("^(?:我|本人)(?:现在|目前)?(?:又|再)?改回(?:喜欢(?:喝|吃)?|喝|吃) *([一-龥A-Za-z0-9]{1,16}?) *了? *[。.!！]?$");
+    private static final Pattern UNSURE=Pattern.compile("[我你他她它说问据听假若或也和但只不没否想并未怕估猜像这那]|别人|人家|认为|要是|还是|喜欢|讨厌|大约|貌似|随便|暂时|更爱|其实|感觉|似的|原来|以前|之前|别的|其他|其它|一种|原先");
+    private static final Pattern[] TYPES={
+        Pattern.compile("(?:茶|咖啡|果汁|牛奶|豆浆)$"),Pattern.compile("色$"),Pattern.compile("球$"),
+        Pattern.compile("(?:苹果|梨|香蕉|草莓|西瓜|橙子|葡萄)$"),Pattern.compile("(?:猫|狗)$")
+    };
+    private static String[] swap(String s){
+        if(s.length()>120||!(s.contains("不")&&s.contains("喜欢")||s.contains("改回")))return null;
+        String t=statement(s);
+        if(RecallContext.correctionRisk(t))return null;
+        Matcher back=BACK.matcher(t);
+        if(back.matches()&&!UNSURE.matcher(back.group(1)).find())return new String[]{back.group(1),back.group(1)};
+        if(t.startsWith("不")&&s.trim().startsWith("我"))t="我"+t;
+        Matcher m=PAIR.matcher(t);
+        if(!m.matches())return null;
+        String a=m.group(1),b=m.group(2);
+        if(a.equalsIgnoreCase(b)||UNSURE.matcher(a).find()||UNSURE.matcher(b).find())return null;
+        // A shared noun ending or two members of the same explicit category.
+        for(Pattern type:TYPES)
+            if(type.matcher(a).find()&&type.matcher(b).find())return new String[]{a,b};
+        return a.length()>=2&&b.endsWith(a.substring(a.length()-2))?new String[]{a,b}:null;
+    }
+    // Imported entries precede the journal. Current input and the recent window follow it.
+    private static void remember(Map<String,Long> changes,String[] pair,long seq){
+        if(pair!=null)for(String object:pair)changes.merge(object,seq,Math::max);
+    }
+    private static boolean superseded(Map<String,Long> changes,String s,long seq){
+        if(changes.isEmpty()||!(PREF.matcher(s).find()||s.contains("改回")))return false;
+        String[] objects=swap(s);
+        if(objects==null){
+            String t=statement(s);
+            Matcher head=PREF_HEAD.matcher(t.replaceFirst("^你","我"));
+            if(!head.find()||RecallContext.correctionRisk(t)||t.contains("不")||t.contains("没")
+               ||head.group().matches(".*(?:讨厌|忌口|想喝)$"))return false;
+            String object=t.substring(head.end()).replaceFirst("^(?:喝|吃)? *","").replaceFirst(" *了? *[。.!！]?$","");
+            objects=new String[]{object};
+        }
+        for(String object:objects)if(changes.getOrDefault(object,-1L)>seq)return true;
+        return false;
+    }
+    // Filter only the outbound copy, never the journal. No older turn replaces an omitted turn.
+    static List<Object> visibleHistory(String text,List<Object> history)throws Exception{
+        LinkedList<Object> out=new LinkedList<>();
+        Map<String,Long> changes=new HashMap<>();
+        remember(changes,swap(text),history.size());
+        for(int i=history.size()-1;i>=0;i--){
+            Object turn=history.get(i);String q=str(obj(turn),"text");
+            if(!superseded(changes,q,i)&&!superseded(changes,str(obj(turn),"answer"),i))out.addFirst(turn);
+            remember(changes,swap(q),i);
+        }
+        return out;
+    }
     private static final Pattern PREF_FRAME=Pattern.compile("记得|平常|比较|最爱|现在|口味|饮料|饮品|食物|你说|告诉|哪些|爱好|喝|吃|玩|更|最|爱|常|都|啥|有|是|哪|种|个|些|很|也");
     private static final Pattern DRINK=Pattern.compile("喝|饮料|饮品|茶|咖啡|果汁|牛奶|豆浆");
     private static final Pattern FOOD=Pattern.compile("吃|食物|口味|忌口");
@@ -118,6 +174,9 @@ final class MemorySearch {
         if(!DailyInbox.hash(str(r,"input")).equals(str(r,"inputSha256")))return -1;
         return v.source.date(sid,str(r,"requestId"),num(r,"seq"),str(r,"inputSha256"));
     }
+    private static String dayOf(long time){
+        return Instant.ofEpochMilli(time).atZone(ZoneId.of("Asia/Shanghai")).toLocalDate().toString();
+    }
     private static final class Hit {
         final String body,date;
         final int relevance;
@@ -143,15 +202,33 @@ final class MemorySearch {
         Query q=new Query(input);
         PriorityQueue<Hit> matches=new PriorityQueue<>(BEST),recollections=new PriorityQueue<>(BEST);
         Hit correction=null;
+        Map<String,Long> scoped=new HashMap<>();
+        remember(scoped,swap(input),Long.MAX_VALUE);
         boolean recentCorrection=false;
         long correctionSeq=-1;
+        Set<String> recent=new HashSet<>();
         for(Object o:history){
+            recent.add(str(obj(o),"requestId"));
             String t=str(obj(o),"text");
-            if(isPreferenceChange(t)&&q.related(t)&&(q.preferences||q.score(t)>0))recentCorrection=true;
+            String[] pair=swap(t);
+            if(pair!=null)remember(scoped,pair,Long.MAX_VALUE);
+            else if(isPreferenceChange(t)&&q.related(t)&&(q.preferences||q.score(t)>0))recentCorrection=true;
+        }
+        // Resolve chains before topic matching or the 64-hit cap. A follow-up may
+        // only name the intermediate object. Only verified owner inputs count.
+        Map<Map<String,Object>,Long> verified=new IdentityHashMap<>();
+        for(Map<String,Object> r:prior){
+            if(recent.contains(r.get("requestId"))||!"completed".equals(r.get("state"))||!sid.equals(r.get("sessionId")))continue;
+            String[] pair=swap(str(r,"input"));
+            if(pair==null)continue;
+            long time=eligible(v,sid,r);
+            if(time<=0||!q.allows(dayOf(time)))continue;
+            verified.put(r,time);
+            remember(scoped,pair,num(r,"seq"));
         }
         for(MemoryPack.Entry e:pack.entries){
             String body=clean(RecallContext.projection(e.body));
-            if(body.isEmpty()||CHANGE.matcher(body).find())continue;
+            if(body.isEmpty()||CHANGE.matcher(body).find()||superseded(scoped,body,0))continue;
             boolean human=OWNER_MARK.matcher(body).find(),both=BOTH.matcher(body).find();
             if(ASSISTANT.matcher(body).find()&&!human)continue;
             if(!q.allows(e.date))continue;
@@ -175,8 +252,6 @@ final class MemorySearch {
                 else add(matches,item);
             }
         }
-        Set<String> recent=new HashSet<>();
-        for(Object h:history)recent.add(str(obj(h),"requestId"));
         for(Map<String,Object> r:prior){
             if(recent.contains(r.get("requestId"))||!"completed".equals(r.get("state"))||!Objects.equals(sid,r.get("sessionId")))continue;
             String question=str(r,"input"),answer=str(r,"text");
@@ -189,15 +264,18 @@ final class MemorySearch {
             if(answerScore==0)safe=false;
             int score=q.score(question)+answerScore/2;
             if(score<=0&&!q.memories&&!(q.preferences&&corrected))continue;
-            long time=eligible(v,sid,r);if(time<=0)continue;
-            String date=Instant.ofEpochMilli(time).atZone(ZoneId.of("Asia/Shanghai")).toLocalDate().toString();
+            Long checked=verified.get(r);
+            long time=checked!=null?checked:eligible(v,sid,r);if(time<=0)continue;
+            String date=dayOf(time);
             if(!q.allows(date)||q.memories&&q.targeted&&q.score(question)<=0)continue;
+            long seq=num(r,"seq");
+            if(superseded(scoped,question,seq)||safe&&superseded(scoped,answer,seq))continue;
             String item="【本配对手机记录 · "+date+"】本人曾问 "+quoted(question);
             if(safe)item+="\n旧助手曾答（仅供参考） "+quoted(answer);
             if(corrected&&(score>0||q.preferences)){
-                if(num(r,"seq")<=correctionSeq)continue;
-                correctionSeq=num(r,"seq");
-                correction=new Hit("【本配对本人后续更正 · "+date+"】"+quoted(question),date,10000);
+                Hit change=new Hit("【本配对本人后续更正 · "+date+"】"+quoted(question),date,10000);
+                if(checked!=null)add(q.memories?recollections:matches,change);
+                else if(seq>correctionSeq){correctionSeq=seq;correction=change;}
             }else if(q.memories){
                 if(question.length()>=10&&!META.matcher(question).find()&&(SHARED.matcher(question).find()||q.score(question)>0))
                     add(recollections,new Hit("【本配对手机记录 · "+date+"】本人曾说 "+quoted(question),date,4+100*q.score(question)));
@@ -206,7 +284,8 @@ final class MemorySearch {
         }
         List<Hit> ranked=new ArrayList<>(q.memories?recollections:matches);ranked.sort(BEST.reversed());
         if(q.memories&&!ranked.isEmpty()&&fits(result+"\n以下仅是有记录的往事，不能据此推断首次。",budget))result+="\n以下仅是有记录的往事，不能据此推断首次。";
-        boolean updated=recentCorrection||correction!=null;
+        // Preserve the old conservative fallback only for unscoped changes.
+        boolean updated=(recentCorrection||correction!=null)&&scoped.isEmpty();
         if(!recentCorrection&&correction!=null&&fits(result+"\n"+correction.body,budget)){
             result+="\n"+correction.body;if(picked!=null&&correction.entry!=null)picked.add(correction.entry);
         }
@@ -224,9 +303,13 @@ final class MemorySearch {
         }
         return result;
     }
+    private static String statement(String s){
+        return s.trim().replaceFirst("^(?:我)?(?:更正|纠正|澄清)(?:一下)?[，,:：。 ]*","");
+    }
     private static boolean isPreferenceChange(String s){
         if(s.length()>120)return false;
-        String t=s.trim().replaceFirst("^(?:我)?(?:更正|纠正|澄清)(?:一下)?[，,:：。]*","");
+        String t=statement(s);
+        if(t.contains("不喜欢")||t.contains("不再喜欢")||t.contains("改回"))return swap(s)!=null;
         if(!PREF_HEAD.matcher(t).find()||!CORRECTION.matcher(s).find()||RecallContext.correctionRisk(t))return false;
         return !t.matches(".*(?:不|没|否认|并非).*")||REPLACEMENT.matcher(t).find();
     }

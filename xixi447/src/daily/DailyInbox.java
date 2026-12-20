@@ -315,6 +315,7 @@ public final class DailyInbox {
             q.put("text",str(row,"input"));q.put("history",h);q.put("memory","");
             try{
                 String context=Argon.context(l.argon,memory,sid,grant,str(row,"input"),h,order.values(),65536-bytes(q).length+2);
+                q.put("history",MemorySearch.visibleHistory(str(row,"input"),h));
                 q.put("memory",context);
                 byte[] encoded=bytes(q);
                 try{
